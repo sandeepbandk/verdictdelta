@@ -1,10 +1,29 @@
-# VerdictDelta · 0.1.0a3
+# VerdictDelta · 0.1.0a4
+
+[![License Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-12675D?style=flat-square)](https://github.com/sandeepbandk/verdictdelta/blob/main/LICENSE) [![PyPI](https://img.shields.io/pypi/v/verdictdelta?style=flat-square)](https://pypi.org/project/verdictdelta/) · [Interactive dashboard](https://sandeepbandk.github.io/sandeepbandk/verdictdelta.html)
 
 **Would a new agent and a new policy break a workflow only when deployed together?**
 
 VerdictDelta compares four recorded outcomes for the same task against a reviewer-defined expectation. It checks both the decision and the recorded effects. The core comparator runs locally on Python 3.10+ without dependencies. Provider integrations require optional packages.
 
-Alpha release by Sandeep Bandakinddi. The OpenAI and Ollama integrations were exercised with mocked API responses. Live inference has not been verified. No open-source license has been granted.
+Alpha release by Sandeep Bandakinddi. The OpenAI and Ollama integrations were exercised with mocked API responses. Live inference has not been verified.
+
+## License
+
+Copyright 2026 Sandeep Bandakinddi. VerdictDelta is licensed under the [Apache License, Version 2.0](https://github.com/sandeepbandk/verdictdelta/blob/main/LICENSE). You may use, modify and distribute it, including commercially, under those terms. When redistributing, include the license, retain applicable notices from [NOTICE](https://github.com/sandeepbandk/verdictdelta/blob/main/NOTICE) and mark modified files. Third-party dependencies, models and services have their own terms.
+
+[Contributing](https://github.com/sandeepbandk/verdictdelta/blob/main/CONTRIBUTING.md) · [Security reports](https://github.com/sandeepbandk/verdictdelta/blob/main/SECURITY.md) · [Release notes](https://github.com/sandeepbandk/verdictdelta/blob/main/CHANGELOG.md)
+
+## Try the offline demo
+
+From a checkout of this repository, run these commands in a Python 3.10+ virtual environment.
+
+```sh
+python -m pip install .
+verdictdelta demo --corrected
+```
+
+The corrected example returns PASS. Run `verdictdelta demo` to see the simulated failure and exit code 1.
 
 ## OpenAI Agents SDK and Ollama
 
@@ -163,4 +182,4 @@ The analyzer does not call agents, fetch production traces, authenticate reports
 
 ## Development
 
-Run python -m unittest discover -s tests -v after installation. Use python -m build with the build package installed for wheel and source distributions. The included workflow template runs tests on pushes and pull requests if you later choose to use GitHub. No publishing credentials are required.
+Run python -m unittest discover -s tests -v after installation. Use python -m build with the build package installed for wheel and source distributions. GitHub Actions runs tests on pushes and pull requests. No publishing credentials are required.

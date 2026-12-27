@@ -46,6 +46,6 @@ The proposed distinction is the specific packaging of matched four-run evidence,
 
 First integrate an existing agent evaluation framework or ordinary CI script. Next add a pluggable destination adapter and per-workflow redaction. Later study thresholds for nondeterminism, rollout ordering, effect sequences and minimal reproductions. Avoid automatically executing production actions.
 
-## Publication boundary
+## Evaluation scope
 
-This is a private evaluation package. Before distributing publicly, check name conflicts, choose a license, review invention ownership and past disclosures, validate with real developers and confirm installation from a clean source build. Do not treat scripted examples as model performance.
+VerdictDelta is an Apache-2.0 project. The controlled examples illustrate failure patterns. Measuring live model performance requires independent trials with recorded settings and representative tasks.

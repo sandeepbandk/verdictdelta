@@ -4,13 +4,21 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "verdictdelta"
-version = "0.1.0a3"
+version = "0.1.0a4"
 authors = [{name = "Sandeep Bandakinddi"}]
 description = "Compare agent and policy releases against expected decisions and observed effects"
 readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 dependencies = []
 keywords = ["agent-evaluation", "regression", "policy", "testing"]
+
+[project.urls]
+Repository = "https://github.com/sandeepbandk/verdictdelta"
+Issues = "https://github.com/sandeepbandk/verdictdelta/issues"
+Changelog = "https://github.com/sandeepbandk/verdictdelta/blob/main/CHANGELOG.md"
+License = "https://github.com/sandeepbandk/verdictdelta/blob/main/LICENSE"
 
 [project.scripts]
 verdictdelta = "verdictdelta.cli:main"

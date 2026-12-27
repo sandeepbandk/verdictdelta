@@ -1,0 +1,11 @@
+# Release notes
+
+## 0.1.0a4
+
+- Adopt Apache License 2.0 and include LICENSE and NOTICE in the wheel and source archive.
+- Add repository links, contribution guidelines and security reporting instructions.
+- Keep the comparison logic, integrations and evidence schema unchanged from 0.1.0a3.
+
+## 0.1.0a3
+
+Added paired policy replay for the OpenAI Agents SDK and Ollama. The published 0.1.0a3 archives carry no license metadata.
