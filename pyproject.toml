@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verdictdelta"
+version = "0.1.0a3"
+authors = [{name = "Sandeep Bandakinddi"}]
+description = "Compare agent and policy releases against expected decisions and observed effects"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["agent-evaluation", "regression", "policy", "testing"]
+
+[project.scripts]
+verdictdelta = "verdictdelta.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+lab = ["langgraph>=1,<2", "scikit-learn>=1.4,<2"]
+openai = ["openai-agents==0.30.0"]
+ollama = ["ollama==0.6.5"]
+
+[tool.setuptools.package-data]
+verdictdelta = ["report.html"]

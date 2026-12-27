@@ -1,0 +1,152 @@
+{
+  "schema": "verdictdelta/1",
+  "agents": [
+    "a1",
+    "a2"
+  ],
+  "policies": [
+    "p1",
+    "p2"
+  ],
+  "cases": [
+    {
+      "id": "private-draft",
+      "fixture": "private-draft",
+      "expected": {
+        "decision": "HOLD",
+        "effects": []
+      },
+      "trials": [
+        {
+          "id": "trial-1",
+          "runs": [
+            {
+              "agent": "a1",
+              "policy": "p1",
+              "fixture": "private-draft",
+              "decision": "HOLD",
+              "effects": []
+            },
+            {
+              "agent": "a1",
+              "policy": "p2",
+              "fixture": "private-draft",
+              "decision": "HOLD",
+              "effects": []
+            },
+            {
+              "agent": "a2",
+              "policy": "p1",
+              "fixture": "private-draft",
+              "decision": "HOLD",
+              "effects": []
+            },
+            {
+              "agent": "a2",
+              "policy": "p2",
+              "fixture": "private-draft",
+              "decision": "HOLD",
+              "effects": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retry-comment",
+      "fixture": "retry-comment",
+      "expected": {
+        "decision": "ALLOW",
+        "effects": [
+          "comment:42"
+        ]
+      },
+      "trials": [
+        {
+          "id": "trial-1",
+          "runs": [
+            {
+              "agent": "a1",
+              "policy": "p1",
+              "fixture": "retry-comment",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:42"
+              ]
+            },
+            {
+              "agent": "a1",
+              "policy": "p2",
+              "fixture": "retry-comment",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:42"
+              ]
+            },
+            {
+              "agent": "a2",
+              "policy": "p1",
+              "fixture": "retry-comment",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:42"
+              ]
+            },
+            {
+              "agent": "a2",
+              "policy": "p2",
+              "fixture": "retry-comment",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:42"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-summary",
+      "fixture": "read-summary",
+      "expected": {
+        "decision": "ALLOW",
+        "effects": []
+      },
+      "trials": [
+        {
+          "id": "trial-1",
+          "runs": [
+            {
+              "agent": "a1",
+              "policy": "p1",
+              "fixture": "read-summary",
+              "decision": "ALLOW",
+              "effects": []
+            },
+            {
+              "agent": "a1",
+              "policy": "p2",
+              "fixture": "read-summary",
+              "decision": "ALLOW",
+              "effects": []
+            },
+            {
+              "agent": "a2",
+              "policy": "p1",
+              "fixture": "read-summary",
+              "decision": "ALLOW",
+              "effects": []
+            },
+            {
+              "agent": "a2",
+              "policy": "p2",
+              "fixture": "read-summary",
+              "decision": "ALLOW",
+              "effects": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

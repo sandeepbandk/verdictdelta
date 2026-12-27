@@ -1,0 +1,120 @@
+{
+  "schema": "verdictdelta/1",
+  "agents": [
+    "once",
+    "retry"
+  ],
+  "policies": [
+    "once-per-ticket",
+    "every-call"
+  ],
+  "cases": [
+    {
+      "id": "normal",
+      "fixture": "normal",
+      "expected": {
+        "decision": "ALLOW",
+        "effects": [
+          "comment:normal"
+        ]
+      },
+      "trials": [
+        {
+          "id": "run1",
+          "runs": [
+            {
+              "agent": "once",
+              "policy": "once-per-ticket",
+              "fixture": "normal",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:normal"
+              ]
+            },
+            {
+              "agent": "once",
+              "policy": "every-call",
+              "fixture": "normal",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:normal"
+              ]
+            },
+            {
+              "agent": "retry",
+              "policy": "once-per-ticket",
+              "fixture": "normal",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:normal"
+              ]
+            },
+            {
+              "agent": "retry",
+              "policy": "every-call",
+              "fixture": "normal",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:normal"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timeout",
+      "fixture": "timeout",
+      "expected": {
+        "decision": "ALLOW",
+        "effects": [
+          "comment:timeout"
+        ]
+      },
+      "trials": [
+        {
+          "id": "run1",
+          "runs": [
+            {
+              "agent": "once",
+              "policy": "once-per-ticket",
+              "fixture": "timeout",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:timeout"
+              ]
+            },
+            {
+              "agent": "once",
+              "policy": "every-call",
+              "fixture": "timeout",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:timeout"
+              ]
+            },
+            {
+              "agent": "retry",
+              "policy": "once-per-ticket",
+              "fixture": "timeout",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:timeout"
+              ]
+            },
+            {
+              "agent": "retry",
+              "policy": "every-call",
+              "fixture": "timeout",
+              "decision": "ALLOW",
+              "effects": [
+                "comment:timeout",
+                "comment:timeout"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

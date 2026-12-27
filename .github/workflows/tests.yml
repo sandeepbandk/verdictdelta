@@ -1,0 +1,41 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: verdictdelta demo --corrected
+      - run: python examples/simulate.py > my-run.json
+      - run: |
+          code=0
+          verdictdelta compare my-run.json || code=$?
+          test "$code" -eq 1
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[lab,openai,ollama]'
+      - run: python -m unittest discover -s tests -v
+      - run: verdictdelta langgraph -o candidate.json
+      - run: verdictdelta langgraph --corrected -o repaired.json
+      - run: verdictdelta dashboard candidate.json repaired.json
+      - run: verdictdelta compare repaired.json

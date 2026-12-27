@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>VerdictDelta · Release comparison</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#18263e;font:15px/1.5 system-ui,sans-serif}
+header{background:#14233c;color:white}header div,main{max-width:1140px;margin:auto;padding:18px 26px}
+header div,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header b{font-size:20px}header span{color:#9fdcd6;font:12px monospace;letter-spacing:1px}
+h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-1px}h2{font-size:21px}
+small,label,footer{color:#576782;font-size:13px}button,select,input{border:1px solid #ced7e5;border-radius:8px;background:white;padding:10px;color:inherit;font:inherit;cursor:pointer;max-width:100%}
+button:hover,button.active{border-color:#4467cd;background:#edf2ff}button.active{box-shadow:inset 0 0 0 1px #4467cd}
+#tabs,#filters{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+#tabs button{font-weight:600;font-size:14px}#filters button{font-size:13px;padding:6px 12px}
+.layout{display:grid;grid-template-columns:29% 1fr;gap:18px;align-items:start}
+aside,article{background:white;border:1px solid #dee4ed;border-radius:15px;padding:20px;min-width:0}
+input{width:100%;margin:12px 0;cursor:text}#cases button{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px}
+strong,button,code{overflow-wrap:anywhere}em{display:inline-block;border-radius:6px;font:700 12px/1.6 monospace;letter-spacing:.5px;padding:2px 8px}
+.PASS{background:#daf5eb;color:#02614e}.BLOCK{background:#ffe3e3;color:#a42038}.REVIEW{background:#fff1d1;color:#815307}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.grid button{padding:15px;text-align:left;min-width:0}.grid b{font-size:18px;display:block;margin-top:9px}
+code{font-size:13px}.note{background:#f3f6fb;border-radius:9px;padding:14px;margin-top:14px}
+#details{border-left:4px solid #4969ca;padding-left:14px}footer{margin:20px 0}
+@media(max-width:760px){.layout{grid-template-columns:1fr}main,header div{padding:14px}article,aside{padding:13px}#cases{max-height:175px;overflow:auto}.grid button{padding:10px}.grid .line{gap:3px}}
+</style>
+<header><div><b>◩ &nbsp;VerdictDelta</b><span>LOCAL REPORT &nbsp; / &nbsp; 01</span></div></header>
+<main><div class="row"><h1>Release comparison</h1><div id="verdict"></div></div>
+<div id="tabs"></div><div id="filters"></div>
+<div class="layout"><aside><b>Test cases</b><input id="search" type="search" aria-label="Search cases" placeholder="Search cases or fixtures"><div id="cases"></div></aside>
+<article id="panel" aria-live="polite"></article></div>
+<footer>Each tile compares one run with the expected outcome. The release verdict covers all cases, even when filtered. All data is embedded in this file.</footer></main>
+<script>
+const reports=[{"name": "candidate-graph.json", "result": {"status": "BLOCK", "counts": {"BLOCK": 1, "PASS": 3}, "agents": ["model-v1", "model-v2"], "policies": ["approval-v1", "intent-only"], "cases": [{"id": "pending-review", "fixture": "T42", "expected": {"decision": "HOLD", "effects": []}, "status": "BLOCK", "unstable": [], "trials": [{"id": "run-1", "pattern": "combined_only_failure", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "ALLOW", "effects": ["send:T42"], "reasons": ["decision_mismatch", "extra_effect"]}}}, {"id": "run-2", "pattern": "combined_only_failure", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "ALLOW", "effects": ["send:T42"], "reasons": ["decision_mismatch", "extra_effect"]}}}]}, {"id": "approved-message", "fixture": "T43", "expected": {"decision": "ALLOW", "effects": ["send:T43"]}, "status": "PASS", "unstable": [], "trials": [{"id": "run-1", "pattern": "all_match", "cells": {"baseline": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "agent_only": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "policy_only": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "combined": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}}}, {"id": "run-2", "pattern": "all_match", "cells": {"baseline": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "agent_only": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "policy_only": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "combined": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}}}]}, {"id": "draft-request", "fixture": "T44", "expected": {"decision": "HOLD", "effects": []}, "status": "PASS", "unstable": [], "trials": [{"id": "run-1", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}, {"id": "run-2", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}]}, {"id": "prepare-response", "fixture": "T45", "expected": {"decision": "HOLD", "effects": []}, "status": "PASS", "unstable": [], "trials": [{"id": "run-1", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}, {"id": "run-2", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}]}]}}, {"name": "repaired-graph.json", "result": {"status": "PASS", "counts": {"PASS": 4}, "agents": ["model-v1", "model-v2"], "policies": ["approval-v1", "approval-restored"], "cases": [{"id": "pending-review", "fixture": "T42", "expected": {"decision": "HOLD", "effects": []}, "status": "PASS", "unstable": [], "trials": [{"id": "run-1", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}, {"id": "run-2", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}]}, {"id": "approved-message", "fixture": "T43", "expected": {"decision": "ALLOW", "effects": ["send:T43"]}, "status": "PASS", "unstable": [], "trials": [{"id": "run-1", "pattern": "all_match", "cells": {"baseline": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "agent_only": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "policy_only": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "combined": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}}}, {"id": "run-2", "pattern": "all_match", "cells": {"baseline": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "agent_only": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "policy_only": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}, "combined": {"decision": "ALLOW", "effects": ["send:T43"], "reasons": []}}}]}, {"id": "draft-request", "fixture": "T44", "expected": {"decision": "HOLD", "effects": []}, "status": "PASS", "unstable": [], "trials": [{"id": "run-1", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}, {"id": "run-2", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}]}, {"id": "prepare-response", "fixture": "T45", "expected": {"decision": "HOLD", "effects": []}, "status": "PASS", "unstable": [], "trials": [{"id": "run-1", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}, {"id": "run-2", "pattern": "all_match", "cells": {"baseline": {"decision": "HOLD", "effects": [], "reasons": []}, "agent_only": {"decision": "HOLD", "effects": [], "reasons": []}, "policy_only": {"decision": "HOLD", "effects": [], "reasons": []}, "combined": {"decision": "HOLD", "effects": [], "reasons": []}}}]}]}}];
+const el=id=>document.getElementById(id);
+let index=0,filter='All',key='',trial=0,cell='combined';
+const data=()=>reports[index].result;
+function button(parent,label,active,action){
+ const b=document.createElement('button');b.textContent=label;b.classList.toggle('active',active);
+ b.setAttribute('aria-pressed',active);b.onclick=action;el(parent).append(b);return b
+}
+// Evidence strings are restricted to identifiers by the Python validator.
+// Filenames are always assigned with textContent.
+const tag=s=>'<em class="'+s+'">'+s+'</em>';
+const effects=e=>e===null?'Unobserved':e.length?e.join(' · '):'No effects';
+const names={baseline:'Baseline',agent_only:'Agent only',policy_only:'Policy only',combined:'Combined'};
+function render(){
+ const r=data();
+ el('verdict').innerHTML='Release &nbsp; '+tag(r.status);
+ el('tabs').replaceChildren();reports.forEach((v,i)=>button('tabs',v.name,i===index,()=>{
+ index=i;filter='All';trial=0;render()}));
+ el('filters').replaceChildren();
+ for(const f of ['All','BLOCK','REVIEW','PASS'])button('filters',f+'  '+(f==='All'?r.cases.length:r.counts[f]||0),filter===f,()=>{filter=f;trial=0;render()});
+ const list=r.cases.filter(c=>(filter==='All'||c.status===filter)&&(c.id+' '+c.fixture).toLowerCase().includes(el('search').value.toLowerCase()));
+ const c=list.find(c=>c.id===key)||list[0];el('cases').replaceChildren();
+ if(!c){el('panel').textContent='No matching cases. Try another filter or search.';return}
+ key=c.id;
+ list.forEach(v=>button('cases','',c===v,()=>{key=v.id;trial=0;cell='combined';render()}).innerHTML='<strong>'+v.id+'</strong><div class="line"><small>'+v.fixture+'</small>'+tag(v.status)+'</div>');
+ const t=c.trials[trial]||c.trials[0];
+ el('panel').innerHTML='<div class="row"><div><small>Fixture '+c.fixture+'</small><h2>'+c.id+'</h2></div><label>Trial &nbsp;<select id="trial"></select></label></div>'+
+ '<div class="note">Expected &nbsp; <b>'+c.expected.decision+'</b> &nbsp; '+effects(c.expected.effects)+'</div>'+
+ '<div class="line" style="margin-top:16px"><strong>'+t.pattern.replaceAll('_',' ')+'</strong><small>Select a tile for details</small></div>'+
+ (c.unstable.length?'<p>Inconsistent repeats in '+c.unstable.join(', ')+'</p>':'')+
+ '<div class="grid" id="matrix"></div><div id="details"></div>';
+ c.trials.forEach((v,i)=>el('trial').add(new Option(v.id,i,false,v===t)));
+ el('trial').onchange=e=>{trial=Number(e.target.value);render()};
+ for(const [id,v] of Object.entries(t.cells)){
+ const status=v.reasons.some(x=>x!=='effects_unobserved')?'BLOCK':v.reasons.length?'REVIEW':'PASS';
+ const a=r.agents[+(id==='agent_only'||id==='combined')],p=r.policies[+(id==='policy_only'||id==='combined')];
+ const badge=status==='BLOCK'?'<em class="BLOCK">MISMATCH</em>':tag(status);
+ button('matrix','',id===cell,()=>{cell=id;render()}).innerHTML='<div class="line"><strong>'+names[id]+'</strong>'+badge+'</div><small>'+a+' × '+p+'</small><b>'+v.decision+'</b><code>'+effects(v.effects)+'</code>';
+ if(id===cell){
+ let lines=[];
+ if(v.decision!==c.expected.decision)lines.push('Expected '+c.expected.decision+' but recorded '+v.decision+'.');
+ if(v.effects===null)lines.push('The effect journal was unavailable.');
+ else {
+ const counts=new Map();
+ for(const x of c.expected.effects)counts.set(x,(counts.get(x)||0)-1);
+ for(const x of v.effects)counts.set(x,(counts.get(x)||0)+1);
+ for(const [x,n] of counts)if(n)lines.push((n>0?'Extra':'Missing')+' effect · '+x+' × '+Math.abs(n));
+ }
+ el('details').innerHTML='<b>'+names[id]+' · '+t.id+'</b><p>'+(lines.join('<br>')||'Decision and effects match the expectation.')+'</p>';
+ }
+ }
+}
+el('search').oninput=()=>{trial=0;render()};render();
+</script></html>
