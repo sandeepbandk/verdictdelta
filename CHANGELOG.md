@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased
+
+- Prevent LangGraph runs from overwriting existing evidence. All three recording commands now validate the comparison before creating the output file.
+
 ## 0.1.0a4
 
 - Adopt Apache License 2.0 and include LICENSE and NOTICE in the wheel and source archive.

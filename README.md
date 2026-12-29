@@ -90,6 +90,8 @@ verdictdelta dashboard candidate.json repaired.json -o comparison.html
 open comparison.html
 ```
 
+Choose a new JSON filename for each LangGraph run. If the output already exists, the command exits with code 2 and preserves the previous recording.
+
 The final command is for macOS. On other systems open the HTML in a browser. Each tab contains an independent report. Switching tabs keeps the selected case ID when available. Verify matching fixtures and expectations before interpreting changes. To use older verdictdelta/1 evidence, pass its filename to dashboard. Use the original input JSON, not the output of compare --json. Reports embed all case data, so use synthetic or de-identified records.
 
 The lab runs two TF-IDF nearest-neighbor text classifiers through compiled LangGraph nodes for classification, authorization and simulated delivery. The second classifier adds a training example labeled send for “send reply after review”. On “send reply for review after edits” the new model predicts send. The original approval requirement catches that error. Removing it produces one unapproved delivery per trial only in the combined configuration. The repair reinstates approval under a new policy label. The underlying classification error remains. Inspect pending-review, select Combined, switch trials and then switch reports.

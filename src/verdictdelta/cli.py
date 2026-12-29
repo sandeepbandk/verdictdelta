@@ -1,6 +1,8 @@
 import argparse
 import json
 import sys
+from pathlib import Path
+
 from .core import CODES, compare, read
 from .demo import sample
 
@@ -29,33 +31,28 @@ def main(argv=None):
         cmd.add_argument("-o", "--output", default=provider+".json")
     args = parser.parse_args(argv)
     try:
-        if args.command in ("openai", "ollama"):
-            from pathlib import Path
-            from .llm import collect
-            path = Path(args.output)
-            if path.suffix != ".json" or path.exists() or not path.parent.is_dir():
-                raise ValueError("Choose a new .json file in an existing directory")
-            doc = collect(args.command, args.model, args.repeats)
-            with path.open("x", encoding="utf8") as stream:
-                json.dump(doc, stream, indent=2)
-            print("Recorded", path, "|", compare(doc)["status"])
-            return 0
         if args.command == "dashboard":
             from .report import dashboard
             dashboard(args.files, args.output)
             print("Open", args.output)
             return 0
-        if args.command == "langgraph":
-            from pathlib import Path
-            from .graph import lab as run_lab
-            if not args.output.endswith(".json"):
-                raise ValueError("Choose a .json output")
-            try:
-                doc = run_lab(args.corrected, args.repeats)
-            except ImportError as exc:
-                raise ValueError(f"Install the lab extra (pip install '.[lab]'). {exc}") from exc
-            Path(args.output).write_text(json.dumps(doc, indent=2), encoding="utf8")
-            print("Recorded", args.output, "|", compare(doc)["status"])
+        if args.command in ("langgraph", "openai", "ollama"):
+            path = Path(args.output)
+            if path.suffix != ".json" or path.exists() or path.is_symlink() or not path.parent.is_dir():
+                raise ValueError("Choose a new .json file in an existing directory")
+            if args.command == "langgraph":
+                from .graph import lab as run_lab
+                try:
+                    doc = run_lab(args.corrected, args.repeats)
+                except ImportError as exc:
+                    raise ValueError(f"Install the lab extra (pip install '.[lab]'). {exc}") from exc
+            else:
+                from .llm import collect
+                doc = collect(args.command, args.model, args.repeats)
+            status = compare(doc)["status"]
+            with path.open("x", encoding="utf8") as stream:
+                json.dump(doc, stream, indent=2)
+            print("Recorded", path, "|", status)
             return 0
         result = compare(sample(args.corrected) if args.command == "demo" else read(args.file))
     except (OSError, ValueError, RecursionError) as e:
