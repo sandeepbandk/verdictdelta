@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a reproducible comparison of endpoint and four-run release checks across three synthetic workflows.
 - Prevent LangGraph runs from overwriting existing evidence. All three recording commands now validate the comparison before creating the output file.
 
 ## 0.1.0a4

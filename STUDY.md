@@ -18,6 +18,44 @@ A typical release changes a model or instruction bundle and a permission, routin
 
 In all examples the expected outcome must be independent of the candidate's own claims. The current CLI compares normalized reports. It does not independently instrument those systems.
 
+## When do two additional runs change a release decision?
+
+**Question.** A release changes both an agent and a policy. If either component can deploy first, can a team identify unsafe intermediate states from the old and new endpoints alone?
+
+**Design.** [The benchmark](examples/benchmark.py) constructs six scenarios for each of three workflows. A dataset write must land in staging, a support ticket must reach billing and a refund must credit the intended order exactly once. All decisions say ALLOW. Only the recorded effects vary. All examples are synthetic and make no external calls.
+
+Each row below represents three cases. The baseline always matches the expectation. Both methods check the same expected decision and effect multiplicities. The endpoint method sees the baseline and final pairing. VerdictDelta also sees each change in isolation. The labels assume that either intermediate version could receive traffic.
+
+| Seeded outcome | Required action | Endpoints | Four runs |
+| --- | --- | --- | --- |
+| All cells correct | PASS | PASS | PASS |
+| Wrong destination during agent-first rollout only | REVIEW | PASS | REVIEW |
+| Wrong destination with new agent under either policy | BLOCK | BLOCK | BLOCK |
+| Wrong destination only with both changes | BLOCK | BLOCK | BLOCK |
+| Duplicate effect only with both changes | BLOCK | BLOCK | BLOCK |
+| Final effect log unavailable | REVIEW | REVIEW | REVIEW |
+
+**Reproduction.** From the checkout root with Python 3.10 or later, run the following in a POSIX shell. Preserve the revision, Python version and output together.
+
+```sh
+git rev-parse HEAD
+python --version
+PYTHONPATH=src python examples/benchmark.py > results.json
+PYTHONPATH=src python -m unittest discover -s tests -p test_benchmark.py
+```
+
+**Results.** On Python 3.12 the endpoint rule matched 15 of 18 labels and the matrix matched 18 of 18. Both blocked all nine incorrect final outcomes and neither falsely blocked any of the other nine. Both flagged all three missing logs. The difference came entirely from three unsafe intermediate deployments. All 18 matrix pattern labels matched. The endpoint method has no pattern score because it cannot observe the two single-change cells.
+
+**Why the distinction matters.** Clean and unsafe-step cases have identical endpoints within each workflow. Any rule using only those outcomes must give both the same answer. A conservative rule could review both, at the expense of reviewing the clean case too. Similarly, the agent and joint faults have identical endpoints. Both warrant a block, but the single-change cells tell investigators whether the new agent already fails against the old policy.
+
+**Limits.** These are six designed patterns repeated with three sets of labels. They establish behavior on fixtures, not an estimate of field accuracy. The labels encode the release policy being tested. There are no independent incidents, stochastic trials or reviewer timing data. The fixtures contain 72 cells versus 36 visible to the endpoint rule. Actual runtime, money saved and incident reduction were not measured. A custom four-cell test could discover the same failures.
+
+### Company pilot decision
+
+Start with one sandbox workflow where a partial rollout or rollback can expose a mixed version. Record the destination system's receipt separately from the agent's response. Use synthetic identifiers and reset state before each run. Route BLOCK to the release owner, REVIEW to a human who can inspect rollout order and receipt completeness, and ERROR to the evidence producer. A PASS covers only the sampled fixtures.
+
+If the agent-first step fails, test the policy-first path and its rollback before changing deployment order. If deployment is atomic and mixed versions cannot receive traffic, endpoint checks may be sufficient for this risk. Before expanding the pilot, compare against the team's current gate on held-out tasks and agree on acceptable missed failures, added review minutes and compute cost.
+
 ## Prior work and open questions
 
 The underlying idea is an established two-factor experiment. See [NIST's factorial designs](https://www.itl.nist.gov/div898/handbook/pri/section3/pri333.htm). Agent replay, policy comparison and side-effect checks already exist. These public project descriptions were reviewed as an initial screen. Their claims were not benchmarked.

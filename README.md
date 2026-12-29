@@ -8,6 +8,8 @@ VerdictDelta compares four recorded outcomes for the same task against a reviewe
 
 Alpha release by Sandeep Bandakinddi. The OpenAI and Ollama integrations were exercised with mocked API responses. Live inference has not been verified.
 
+[Reproduce the rollout benchmark](STUDY.md#when-do-two-additional-runs-change-a-release-decision) for synthetic dataset writes, ticket routing and refunds. Both methods caught every incorrect final outcome. Four runs also exposed unsafe intermediate deployments.
+
 ## License
 
 Copyright 2026 Sandeep Bandakinddi. VerdictDelta is licensed under the [Apache License, Version 2.0](https://github.com/sandeepbandk/verdictdelta/blob/main/LICENSE). You may use, modify and distribute it, including commercially, under those terms. When redistributing, include the license, retain applicable notices from [NOTICE](https://github.com/sandeepbandk/verdictdelta/blob/main/NOTICE) and mark modified files. Third-party dependencies, models and services have their own terms.
