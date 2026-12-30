@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Exercise the offline CLI gate with synthetic dataset, support and refund receipts, including recovery and missing evidence. Check matched benchmark results against a versioned snapshot.
 - Add a reproducible comparison of endpoint and four-run release checks across three synthetic workflows.
 - Prevent LangGraph runs from overwriting existing evidence. All three recording commands now validate the comparison before creating the output file.
 

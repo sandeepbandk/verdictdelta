@@ -8,6 +8,8 @@ VerdictDelta compares four recorded outcomes for the same task against a reviewe
 
 Alpha release by Sandeep Bandakinddi. The OpenAI and Ollama integrations were exercised with mocked API responses. Live inference has not been verified.
 
+[Run the offline CI pilot](STUDY.md#offline-ci-pilot) to see a mixed-version dataset write, a support routing error and a duplicate refund. The pilot also exercises a repaired release and lost receipts.
+
 [Reproduce the rollout benchmark](STUDY.md#when-do-two-additional-runs-change-a-release-decision) for synthetic dataset writes, ticket routing and refunds. Both methods caught every incorrect final outcome. Four runs also exposed unsafe intermediate deployments.
 
 ## License

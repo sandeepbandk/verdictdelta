@@ -26,3 +26,8 @@ class BenchmarkTests(unittest.TestCase):
                 self.assertEqual(row["endpoints"], endpoint)
         self.assertEqual(report["scores"]["endpoints"]["missed_reviews"], 3)
         self.assertEqual(report["scores"]["matrix"]["matches"], 18)
+
+    def test_versioned_results(self):
+        import json
+        snapshot = Path(__file__).resolve().parents[1] / "examples" / "benchmark-v1.json"
+        self.assertEqual(module["benchmark"](), json.loads(snapshot.read_text(encoding="utf-8")))
