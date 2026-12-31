@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Protect evidence from linked dashboard outputs and preserve an existing report if rendering fails.
 - Test installed wheels and source archives on Python 3.10–3.14, including licenses, benchmark reproduction and the offline pilot dashboard. Require all optional tests on Python 3.11 and 3.12.
 - Exercise the offline CLI gate with synthetic dataset, support and refund receipts, including recovery and missing evidence. Check matched benchmark results against a versioned snapshot.
 - Add a reproducible comparison of endpoint and four-run release checks across three synthetic workflows.

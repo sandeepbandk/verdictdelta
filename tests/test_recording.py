@@ -8,6 +8,7 @@ from unittest.mock import patch
 from verdictdelta import compare, read
 from verdictdelta.cli import main
 from verdictdelta.demo import sample
+from verdictdelta.report import dashboard
 
 
 class RecordingTests(unittest.TestCase):
@@ -48,3 +49,40 @@ class RecordingTests(unittest.TestCase):
         with patch("verdictdelta.graph.lab", return_value=sample(False)):
             self.assertEqual(self.record("langgraph"), 0)
         self.assertEqual(compare(read(self.target))["status"], "BLOCK")
+
+
+class DashboardOutputTests(unittest.TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.source = Path(folder.name) / "input.json"
+        self.evidence = (Path(__file__).resolve().parents[1] / "examples/review.json").read_bytes()
+        self.source.write_bytes(self.evidence)
+        self.output = self.source.with_name("report.html")
+
+    def test_linked_output_preserves_evidence(self):
+        for link in (self.output.hardlink_to, self.output.symlink_to):
+            with self.subTest(link=link.__name__):
+                link(self.source)
+                with redirect_stderr(io.StringIO()):
+                    code = main(["dashboard", str(self.source), "-o", str(self.output)])
+                self.assertEqual(code, 2)
+                self.assertEqual(self.source.read_bytes(), self.evidence)
+                self.output.unlink()
+
+    def test_report_refresh_and_failed_replacement(self):
+        self.output.write_text("previous")
+        with patch.object(Path, "replace", side_effect=OSError("failed")):
+            with self.assertRaises(OSError):
+                dashboard([self.source], self.output)
+        self.assertEqual(self.output.read_text(), "previous")
+        self.assertEqual(set(self.source.parent.iterdir()), {self.source, self.output})
+        dashboard(iter([self.source]), self.output)
+        self.assertIn("REVIEW", self.output.read_text(encoding="utf8"))
+
+    def test_empty_input_and_same_file(self):
+        self.output.write_bytes(self.evidence)
+        for files in ([], [self.output]):
+            with self.assertRaises(ValueError):
+                dashboard(files, self.output)
+            self.assertEqual(self.output.read_bytes(), self.evidence)

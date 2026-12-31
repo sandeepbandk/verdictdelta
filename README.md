@@ -102,7 +102,7 @@ The lab runs two TF-IDF nearest-neighbor text classifiers through compiled LangG
 
 Each report executes four scenarios × four combinations × two repeats. These deterministic repeats check reproducibility. They provide no estimate of real-world accuracy. No external message is sent. No API credentials are needed. Disable any externally configured LangSmith tracing if you need strictly local execution. The optional lab dependencies require installation. Tested with Python 3.12, LangGraph 1.3.6 and scikit-learn 1.8.0.
 
-Collection and rendering return 0 on successful file creation, even for blocked evidence. Use verdictdelta compare candidate.json as the CI gate. It should return 1. The repaired report should return 0. Output files are overwritten.
+Collection and rendering return 0 on successful file creation, even for blocked evidence. Use verdictdelta compare candidate.json as the CI gate. It should return 1. The repaired report should return 0. Recording commands require a new JSON filename. The dashboard can replace an existing regular HTML report. It rejects symbolic links, hard-linked files and inputs used as outputs.
 
 ### Integrate your own synchronous graph
 
