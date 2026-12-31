@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Test installed wheels and source archives on Python 3.10–3.14, including licenses, benchmark reproduction and the offline pilot dashboard. Require all optional tests on Python 3.11 and 3.12.
 - Exercise the offline CLI gate with synthetic dataset, support and refund receipts, including recovery and missing evidence. Check matched benchmark results against a versioned snapshot.
 - Add a reproducible comparison of endpoint and four-run release checks across three synthetic workflows.
 - Prevent LangGraph runs from overwriting existing evidence. All three recording commands now validate the comparison before creating the output file.

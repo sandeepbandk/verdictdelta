@@ -16,7 +16,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install .
+      - run: python -m pip install build
+      - run: python -m build --sdist --wheel
+      - name: Test each archive in a fresh environment
+        run: |
+          for artifact in dist/*.whl dist/*.tar.gz; do
+            env_dir=$(mktemp -d)
+            python -m venv "$env_dir"
+            "$env_dir/bin/python" -m pip install --no-cache-dir --no-deps "$artifact"
+            "$env_dir/bin/python" -m pip check
+            "$env_dir/bin/python" -I tests/check_dist.py dist/*.tar.gz -v
+          done
+      - run: python -m pip install --no-deps dist/*.whl
       - run: python -m unittest discover -s tests -v
       - run: verdictdelta demo --corrected
       - run: python examples/simulate.py > my-run.json
@@ -26,15 +37,27 @@ jobs:
           test "$code" -eq 1
   lab:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      matrix:
+        python: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: ${{ matrix.python }}
       - run: python -m pip install '.[lab,openai,ollama]'
-      - run: python -m unittest discover -s tests -v
+      - name: Require all integration tests to run
+        run: |
+          python - <<'PY'
+          import unittest
+          suite = unittest.defaultTestLoader.discover("tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.wasSuccessful() or result.skipped or not result.testsRun:
+              raise SystemExit(1)
+          PY
       - run: verdictdelta langgraph -o candidate.json
       - run: verdictdelta langgraph --corrected -o repaired.json
       - run: verdictdelta dashboard candidate.json repaired.json
